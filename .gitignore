@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+*.pyc
+data/raw/text8.zip
+data/raw/text8
+data/raw/*.pdf
+data/processed/*.pt
+data/processed/*.npy
