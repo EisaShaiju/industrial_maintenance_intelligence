@@ -25,7 +25,8 @@ dataset = Word2VecDataset(subsampled_tokens, vocab, window_size=2, num_negatives
 model = SkipGramNegativeSampling(vocab_size=vocab.vocab_size, embed_dim=50)
 
 # 5. Train for 1 quick epoch
-trainer = Trainer(model, dataset, batch_size=256, lr=0.025)
+# UPDATE: Passed 'vocab=vocab' into the Trainer here
+trainer = Trainer(model, dataset, vocab=vocab, batch_size=256, lr=0.025)
 trainer.train(epochs=1)
 trainer.save_embeddings()
 
