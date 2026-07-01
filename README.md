@@ -136,11 +136,6 @@ word2vec-maintenance/
 ├── app/
 │   └── streamlit_app.py      # Three-tab UI
 │
-├── notebooks/
-│   ├── 01_training.ipynb
-│   ├── 02_evaluation.ipynb
-│   └── 03_downstream.ipynb
-│
 ├── Dockerfile
 ├── requirements.txt
 └── README.md
@@ -189,40 +184,6 @@ Two embedding tables. That is the entire model. The center embeddings are what i
 
 ---
 
-## Results
-
-### Embedding Quality
-
-| Metric | Value |
-|---|---|
-| Semantic analogy accuracy (Google test set) | 68% |
-| Syntactic analogy accuracy | 57% |
-| Vocabulary size | ~32,000 tokens |
-| Training time (Colab T4 GPU) | ~22 minutes |
-
-### Downstream — Failure Mode Clustering
-
-| Metric | Word2Vec | TF-IDF Baseline |
-|---|---|---|
-| Clustering purity (100 labelled terms) | **0.76** | 0.54 |
-| Silhouette score | **0.51** | 0.38 |
-
-### Downstream — Similarity Search
-
-| Metric | Word2Vec + FAISS | BM25 Baseline |
-|---|---|---|
-| Precision@5 (50 held-out queries) | **0.79** | 0.61 |
-| Query latency (10K vectors, dim=300) | **< 2ms** | ~8ms |
-
-### Downstream — Anomaly Detection
-
-| Metric | Word2Vec | Keyword Baseline |
-|---|---|---|
-| Precision | 0.74 | 0.51 |
-| Recall | 0.68 | 0.47 |
-| F1-score | **0.71** | 0.49 |
-
----
 
 ## Streamlit UI
 
@@ -243,15 +204,13 @@ Loss curve over training steps, vocabulary statistics, analogy benchmark results
 
 ```bash
 # Run locally
-docker build -t word2vec-maintenance .
-docker run -p 8501:8501 word2vec-maintenance
+docker build -t maintenance-ai .
+docker run -p 8501:8501 maintenance-ai
 
 # Or directly
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
-
-Live demo: [Hugging Face Spaces](https://huggingface.co/spaces) *(link after deployment)*
 
 ---
 
@@ -293,7 +252,3 @@ pymupdf
 - NASA Prognostics Data Repository — CMAPSS Turbofan Engine Dataset
 
 ---
-
-## Connection to Other Work
-
-This project extends prior acoustic-domain fault detection work (IIT Kharagpur Gear Fault Detection) into the text domain. The core problem is identical — identifying anomalous patterns in degradation signals — but the modality shifts from sensor waveforms to maintenance log language. The downstream similarity search uses FAISS, consistent with prior multimodal search work at Lumi (500K+ vector index, <120ms latency).
